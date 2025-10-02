@@ -8,9 +8,9 @@
 
 [general]
 name=MapesDescriptiusPoblacio
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.44
 description=MapesDescriptiusPoblacio
-version=Q3.250217
+version=Q4.251002
 email=jlopez@tecnocampus.cat
 
 about=MapesDescriptiusPoblacio
@@ -36,3 +36,5 @@ experimental=False
 # deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
 
+# Add Qt6 compatibility
+supportsQt6=True

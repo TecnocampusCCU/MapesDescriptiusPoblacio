@@ -22,10 +22,10 @@
  ***************************************************************************/
 """
 from os.path import expanduser
-from PyQt5 import QtCore
-from PyQt5.QtCore import *
-from PyQt5.QtGui import *
-from PyQt5.QtWidgets import QAction,QMessageBox,QApplication,QDockWidget,QColorDialog,QToolBar
+from qgis.PyQt import QtCore
+from qgis.PyQt.QtCore import *
+from qgis.PyQt.QtGui import *
+from qgis.PyQt.QtWidgets import QAction,QMessageBox,QApplication,QDockWidget,QColorDialog,QToolBar
 from qgis.core import QgsDataSourceUri
 from qgis.core import QgsVectorLayer
 from qgis.core import QgsVectorFileWriter
@@ -47,7 +47,7 @@ import processing # type: ignore
 import psycopg2
 import datetime
 from qgis.utils import iface
-from PyQt5.QtSql import *
+from qgis.PyQt.QtSql import *
 import qgis.utils
 # Initialize Qt resources from file resources.py
 from .resources import *
@@ -74,7 +74,7 @@ Path_Inicial=expanduser("~")
 cur=None
 conn=None
 progress=None
-Versio_modul="V_Q3.250217"
+Versio_modul="V_Q4.251002"
 geometria=""
 connexioFeta=False
 QEstudis=None
@@ -584,13 +584,14 @@ class MapesDescriptiusPoblacio:
             TEMPORARY_PATH=os.environ['TMPDIR']
 
     def SetTooltipIndicadors(self):
-        self.dlg.Cmb_Calcul.setItemData(8,"(Pob >=65a / Pob <=15a)*100 per u.t.",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(9,"(Pob>=85a / Pob>=65a)*100 per u.t.",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(10,"(Pob entre 60 i 64a / Pob entre 15 i 19a)*100 per u.t.",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(11,"(Pob <=15a / Pob entre 16 i 64a)*100 per u.t.",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(12,"(Pob >=65a / Pob entre 16 i 64a)*100 per u.t.",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(13,"(Pob de nacionalitat no espanyola) / Pob total)*100",QtCore.Qt.ToolTipRole)
-        self.dlg.Cmb_Calcul.setItemData(14,"(Pob <=14a / Dones entre 15 i 49a)*1000",QtCore.Qt.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(8,"(Pob >=65a / Pob <=15a)*100 per u.t.",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(9,"(Pob>=85a / Pob>=65a)*100 per u.t.",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(10,"(Pob entre 60 i 64a / Pob entre 15 i 19a)*100 per u.t.",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(11,"(Pob <=15a / Pob entre 16 i 64a)*100 per u.t.",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(12,"(Pob >=65a / Pob entre 16 i 64a)*100 per u.t.",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(13,"(Pob de nacionalitat no espanyola) / Pob total)*100",QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.Cmb_Calcul.setItemData(14,"(Pob <=14a / Dones entre 15 i 49a)*1000",QtCore.Qt.ItemDataRole.ToolTipRole)
+
     def on_valuechange_Transparencia(self):
         """Aquesta es una funcio auxiliar que canvia el valor de la etiqueta associada a la transperencia de la capa escollida"""
         self.dlg.Transparencia_lbl.setText(str(self.dlg.Transparencia.value())+' %')
@@ -598,7 +599,7 @@ class MapesDescriptiusPoblacio:
         
     def on_checkAddTags(self, state):
         '''Aquesta funcio habilita o deshabilitat els diferents elements de les etiquetes'''
-        if state != QtCore.Qt.Checked:
+        if state != QtCore.Qt.CheckState.Checked:
             self.dlg.mida.setEnabled(False)
             self.dlg.colorTag.setEnabled(False)
             self.dlg.min.setEnabled(False)
@@ -664,10 +665,10 @@ class MapesDescriptiusPoblacio:
 
     def on_Change_Calcul(self):
         if self.dlg.Cmb_Calcul.currentIndex() in [2,3,4,7,8,9,10,11,12,13,14]:
-            self.dlg.Cmb_Calcul.setToolTip(self.dlg.Cmb_Calcul.itemData(self.dlg.Cmb_Calcul.currentIndex(),QtCore.Qt.ToolTipRole))
+            self.dlg.Cmb_Calcul.setToolTip(self.dlg.Cmb_Calcul.itemData(self.dlg.Cmb_Calcul.currentIndex(),QtCore.Qt.ItemDataRole.ToolTipRole))
         else:
             self.dlg.Cmb_Calcul.setCurrentIndex(0)
-            self.dlg.Cmb_Calcul.setToolTip(self.dlg.Cmb_Calcul.itemData(self.dlg.Cmb_Calcul.currentIndex(),QtCore.Qt.ToolTipRole))
+            self.dlg.Cmb_Calcul.setToolTip(self.dlg.Cmb_Calcul.itemData(self.dlg.Cmb_Calcul.currentIndex(),QtCore.Qt.ItemDataRole.ToolTipRole))
         if self.dlg.Cmb_Calcul.currentIndex() not in [7,8,9,10,11,12,13,14]:
             self.dlg.CB_Relatiu_total.setChecked(False)
             self.dlg.CB_Relatiu_total.setEnabled(False)
@@ -823,7 +824,7 @@ class MapesDescriptiusPoblacio:
 
     def addTooltip_toCombo(self,tooltips,combo):
         for index,item in enumerate(tooltips):
-            combo.setItemData(index+1,tooltips[index],QtCore.Qt.ToolTipRole)
+            combo.setItemData(index+1,tooltips[index],QtCore.Qt.ItemDataRole.ToolTipRole)
     
     def Comprova_Metodes(self,llista_noms,llista_camps,cur):
         resultat=[]
@@ -1448,7 +1449,7 @@ class MapesDescriptiusPoblacio:
                 '''Execució de la sentencia SQL'''
                 # TODO: Aqui s'ha d'afegir la comprovacio de metodes normals o metode llegenda
                 if self.dlg.tabWidget.currentIndex() == 0:
-                    nom_entitat=self.dlg.Cmb_Metode.itemData(self.dlg.Cmb_Metode.currentIndex(),QtCore.Qt.ToolTipRole)
+                    nom_entitat=self.dlg.Cmb_Metode.itemData(self.dlg.Cmb_Metode.currentIndex(),QtCore.Qt.ItemDataRole.ToolTipRole)
                     Metode=self.dlg.Cmb_Metode.currentText()
                 else:
                     nom_entitat=f'layerexportat{Fitxer}'
@@ -2411,7 +2412,7 @@ class MapesDescriptiusPoblacio:
         Fitxer="ccu_temp"+datetime.datetime.now().strftime("%Y%m%d%H%M%S%f")
         self.populateComboBox(self.dlg.comboConnexions ,conn,'Selecciona connexió',True)
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and
